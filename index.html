@@ -52,7 +52,7 @@ window.dash = (() => {
   try { params = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}'); } catch (e) { params = {}; }
   const guardar = () => history.replaceState(null, '', Object.keys(params).length ? '#' + encodeURIComponent(JSON.stringify(params)) : location.pathname + location.search);
   for (const i of ids) {
-    fetch('datos/' + i + '.json?v=202612230706')
+    fetch('datos/' + i + '.json?v=202612280703')
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((d) => { st[i] = { status: 'ok', data: d }; fire(); })
       .catch(() => { st[i] = { status: 'error', data: [] }; fire(); });
@@ -72,7 +72,7 @@ window.dash = (() => {
 </head>
 <body>
 <div class="pagina">
-<p class="al-dia">Datos de Gescom al 23/12/2026 07:06.</p>
+<p class="al-dia">Datos de Gescom al 28/12/2026 07:03.</p>
 <style>
   .cm { font-family: var(--font-anthropic-sans); display: grid; gap: var(--cds-gap-lg); }
   .cm-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
@@ -148,7 +148,7 @@ window.dash = (() => {
         <option value="7d">Últimos 7 días</option>
         <option value="mes">Este mes</option>
         <option value="mesant">Mes anterior</option>
-        <option value="todo">Desde el 1/8</option>
+        <option value="todo">Todo el período</option>
       </select>
     </label>
     <label id="cm-dia-box" hidden>Día
@@ -295,7 +295,7 @@ window.dash = (() => {
   };
   const fechaTxt = (s) => new Date(s + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'numeric' });
   const perTxt = (p) => (p.periodo === 'dia' ? 'el ' + fechaTxt(p.dia || iso(new Date())) : PER_TXT[p.periodo]);
-  const PER_TXT = { abiertos: 'en viajes abiertos', hoy: 'hoy', '7d': 'en los últimos 7 días', mes: 'este mes', mesant: 'el mes anterior', todo: 'desde el 1/8' };
+  const PER_TXT = { abiertos: 'en viajes abiertos', hoy: 'hoy', '7d': 'en los últimos 7 días', mes: 'este mes', mesant: 'el mes anterior', todo: 'en todo el período' };
 
   const corto = (s) => (s || '').replace(/\b(S\.?\s?A\.?|S\.?R\.?L\.?)\s*$/i, '').replace(/\bARGENTINA\b/i, '').trim()
     .toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
